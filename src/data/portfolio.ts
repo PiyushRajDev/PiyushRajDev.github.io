@@ -78,7 +78,7 @@ export const portfolioData = {
             nodes: [
               { id: "client", col: 1, type: "client", label: "GitHub Repo URL", icon: "git", accent: "zinc", description: "User submits a public repository for evaluation" },
               { id: "api", col: 2, type: "service", label: "REST API", icon: "server", accent: "blue", description: "Stateless Express server — validates, enqueues, returns job ID" },
-              { id: "queue", col: 3, type: "queue", label: "BullMQ", icon: "layers", accent: "amber", description: "Redis-backed job queue with retry policies and dead-letter handling" },
+              { id: "queue", col: 3, type: "queue", label: "BullMQ", icon: "layers", accent: "amber", description: "Redis-backed job queue with retries" },
               { id: "worker", col: 4, type: "worker", label: "AST Worker", icon: "cpu", accent: "emerald", description: "Isolated worker parses repo, extracts metrics via deterministic AST analysis" },
               { id: "db", col: 5, type: "storage", label: "PostgreSQL", icon: "database", accent: "violet", description: "Persists evaluation results, user profiles, and JRI scores" },
             ],
@@ -91,13 +91,13 @@ export const portfolioData = {
           },
           {
             title: "Worker Queue System",
-            subtitle: "Reliable async processing with zero dropped evaluations",
+            subtitle: "Evaluations run outside the API, with retries",
             nodes: [
               { id: "producer", col: 1, type: "service", label: "API Server", icon: "server", accent: "blue", description: "Produces jobs on every evaluation request" },
               { id: "redis", col: 2, type: "queue", label: "Redis", icon: "zap", accent: "red", description: "In-memory store backing BullMQ — handles pub/sub and job state" },
               { id: "w1", col: 3, type: "worker", label: "Worker 1", icon: "cpu", accent: "emerald", description: "Horizontally scalable — processes evaluations concurrently" },
               { id: "w2", col: 3, type: "worker", label: "Worker N", icon: "cpu", accent: "emerald", description: "Additional workers scale independently from API tier" },
-              { id: "dlq", col: 4, type: "storage", label: "Dead Letter Queue", icon: "alertTriangle", accent: "amber", description: "Failed jobs are captured for inspection — nothing silently drops" },
+              { id: "dlq", col: 4, type: "storage", label: "Failed jobs", icon: "alertTriangle", accent: "amber", description: "BullMQ keeps failed jobs so they can be inspected and retried" },
             ],
             edges: [
               { from: "producer", to: "redis", label: "Add to queue" },
@@ -125,7 +125,7 @@ export const portfolioData = {
       subtitle: "Scalable Fashion Search & Recommendation Engine",
       shortDescription: "Modular monolith backend simulating real-world product, search, and recommendation systems.",
       problem: "Large-scale e-commerce systems require incredibly fast search, personalization, and resilient event-driven processing.",
-      impactLine: "Demonstrates production-ready data replication and decoupled search indexing to handle heavy read/write loads.",
+      impactLine: "Shows event-driven processing and a search index kept separate from the main database.",
       solution: "A robust modular monolith architecture employing cache-aside patterns and event-driven updates for high-performance retrieval.",
       features: [
         "Product catalog (PostgreSQL)",
@@ -148,18 +148,18 @@ export const portfolioData = {
         architectureVisuals: [
           {
             title: "Derived Data Architecture",
-            subtitle: "Event-driven replication from source of truth to optimized read stores",
+            subtitle: "Postgres is the source of truth; search and trending data are derived from it and from user events",
             nodes: [
               { id: "api", col: 1, type: "service", label: "NestJS API", icon: "server", accent: "blue", description: "Modular monolith — handles product CRUD and search requests" },
               { id: "cache", col: 2, type: "queue", label: "Redis Cache", icon: "zap", accent: "emerald", description: "Cache-aside layer for hot product data — reduces DB read pressure" },
               { id: "pg", col: 2, type: "storage", label: "PostgreSQL", icon: "database", accent: "violet", description: "Single source of truth for all product and catalog data" },
-              { id: "stream", col: 3, type: "queue", label: "Redis Streams", icon: "radio", accent: "red", description: "Event bus publishing change events on every write operation" },
+              { id: "stream", col: 3, type: "queue", label: "Redis Streams", icon: "radio", accent: "red", description: "Carries views, clicks and purchases to the recommendation consumer" },
               { id: "es", col: 4, type: "storage", label: "Elasticsearch", icon: "search", accent: "amber", description: "Derived search index — eventually consistent, optimized for full-text queries" },
             ],
             edges: [
               { from: "api", to: "pg", label: "Write" },
-              { from: "pg", to: "stream", label: "Change event", animated: true },
-              { from: "stream", to: "es", label: "Index sync", animated: true },
+              { from: "api", to: "stream", label: "User events", animated: true },
+              { from: "api", to: "es", label: "Index sync", animated: true },
               { from: "api", to: "cache", label: "Cache-aside read" },
               { from: "cache", to: "pg", label: "Cache miss → DB" },
             ],
@@ -179,7 +179,7 @@ export const portfolioData = {
       isPrimary: false,
       title: "Metaspace",
       subtitle: "Real-Time Virtual Collaboration Platform",
-      shortDescription: "Real-time virtual environment with proximity-based communication.",
+      shortDescription: "Real-time virtual environment with live movement, audio and video.",
       problem: "Remote collaboration often feels disjointed and lacks natural interaction and physical presence.",
       impactLine: "Combines high-frequency state synchronization with live media routing for seamless digital presence.",
       solution: "A low-latency, real-time environment combining spatial WebSocket state with WebRTC media streams.",
