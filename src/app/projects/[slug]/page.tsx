@@ -48,6 +48,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           {project.subtitle}
         </h2>
         
+        {project.github && (
         <div className="flex flex-wrap gap-3 pt-2">
            <a 
               href={project.github} 
@@ -59,6 +60,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
               View Source
            </a>
         </div>
+        )}
       </header>
 
       {/* Stack */}

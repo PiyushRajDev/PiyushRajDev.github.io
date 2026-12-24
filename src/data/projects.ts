@@ -6,7 +6,8 @@ export type PortfolioProject = {
   engineering: string;
   stack: readonly string[];
   status: string;
-  repository: string;
+  /** Left out when the code is private. */
+  repository?: string;
   live?: string;
 };
 
@@ -16,7 +17,7 @@ export const projects: readonly PortfolioProject[] = [
     name: "Vāk",
     category: "MULTILINGUAL REAL-TIME VOICE",
     summary:
-      "A shared voice room where each participant hears speech translated into their own language while retaining the original speaker's voice.",
+      "A shared voice room where each participant hears the others in their own language, spoken by a synthetic voice, with captions in both languages.",
     engineering:
       "The core challenge is the live audio pipeline: capture, speech recognition, translation, synthesis and delivery, coordinated around room state.",
     stack: ["React", "Node.js", "WebSocket", "Gnani", "Sarvam"],
@@ -29,11 +30,11 @@ export const projects: readonly PortfolioProject[] = [
     name: "OASIX",
     category: "MARKETING INTELLIGENCE",
     summary:
-      "A marketing intelligence workspace that helps brands read public content signals and spot opportunities across social platforms.",
+      "An early-stage marketing operator meant to spot Instagram Reels trends for fashion brands in India and act on them. The site and waitlist are live; the product is being built.",
     engineering:
-      "An agent-oriented approach to social listening, trend discovery and sentiment signals, aimed at turning scattered activity into useful campaign decisions.",
-    stack: ["React", "Vite", "GSAP", "AI agents", "Social signals"],
-    status: "LIVE SITE",
+      "What exists today is the product site: scroll-driven demo sections and a waitlist backed by Supabase.",
+    stack: ["React", "Vite", "GSAP", "Supabase"],
+    status: "IN DEVELOPMENT · SITE LIVE",
     repository: "https://github.com/PiyushRajDev/Oasix",
     live: "https://oasix.in",
   },
@@ -42,11 +43,11 @@ export const projects: readonly PortfolioProject[] = [
     name: "SkillLighthouse",
     category: "ENGINEERING READINESS",
     summary:
-      "An interview and code-readiness workspace combining company-specific practice with evidence from GitHub and coding profiles.",
+      "Scores how ready a student is for engineering jobs, using evidence from their GitHub projects and coding profiles.",
     engineering:
       "Built around explainable readiness signals, with API and worker flows for analysing project and coding evidence.",
     stack: ["TypeScript", "React", "PostgreSQL", "Prisma", "Redis", "BullMQ"],
-    status: "COLLEGE PILOT",
+    status: "COLLEGE PILOT · COMPLETED",
     repository: "https://github.com/PiyushRajDev/slh",
   },
   {
@@ -54,7 +55,7 @@ export const projects: readonly PortfolioProject[] = [
     name: "MetaSpace",
     category: "REAL-TIME COLLABORATION",
     summary:
-      "A 2D virtual collaboration space where proximity shapes live audio and video between people sharing a room.",
+      "A 2D virtual space where people build a room, walk around it together and talk over live audio and video.",
     engineering:
       "Combines a real-time media layer with spatial interaction, presence and persistent collaboration state.",
     stack: ["Next.js", "PixiJS", "LiveKit", "Express", "PostgreSQL", "WebSocket"],

@@ -151,9 +151,11 @@ export function ProjectsSection() {
                   <p>{project.engineering}</p>
                 </div>
                 <div className="project-row__links">
-                  <a href={project.repository} target="_blank" rel="noreferrer">
-                    SOURCE CODE <span aria-hidden="true">↗</span>
-                  </a>
+                  {project.repository ? (
+                    <a href={project.repository} target="_blank" rel="noreferrer">
+                      SOURCE CODE <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : null}
                   {project.live ? (
                     <a href={project.live} target="_blank" rel="noreferrer">
                       LIVE PROJECT <span aria-hidden="true">↗</span>
