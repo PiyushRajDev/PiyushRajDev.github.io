@@ -109,6 +109,7 @@ export function CommandPalette() {
     );
   }, [items, query]);
 
+  // Callers run this from event handlers only, never while rendering.
   const close = useCallback(() => {
     setOpen(false);
     setQuery("");
@@ -194,11 +195,6 @@ export function CommandPalette() {
     };
   }, [open]);
 
-  const handleQueryChange = (value: string) => {
-  setQuery(value);
-  setActiveIndex(0);
-};
-
   function handleListKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
     if (event.key === "ArrowDown") {
       event.preventDefault();
@@ -282,7 +278,10 @@ export function CommandPalette() {
                 ref={inputRef}
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setActiveIndex(0);
+                }}
                 placeholder="Search sections, projects, actions..."
                 aria-controls={listId}
                 aria-label="Search commands"
@@ -298,6 +297,7 @@ export function CommandPalette() {
                     data-active={index === activeIndex}
                     key={item.id}
                     onMouseEnter={() => setActiveIndex(index)}
+                    // eslint-disable-next-line react-hooks/refs -- runs on click, not during render
                     onClick={() => void execute(item)}
                   >
                     <span>{item.label}</span>
