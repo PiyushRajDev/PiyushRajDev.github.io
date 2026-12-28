@@ -1,100 +1,52 @@
-import type { Metadata } from "next";
-import Script from "next/script";
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
-import { MotionProvider } from "@/components/providers/MotionProvider";
-import { ScrollProgress } from "@/components/shell/ScrollProgress";
+import type { Metadata, Viewport } from "next";
+import { Anek_Latin } from "next/font/google";
+import type { ReactNode } from "react";
+import { schemeScript } from "@/data/scheme";
+import { site } from "@/data/site";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  display: "swap",
+const anek = Anek_Latin({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-anek",
 });
-
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const themeInit = `
-(() => {
-  const root = document.documentElement;
-  try {
-    const stored = localStorage.getItem("portfolio-theme");
-    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-    const theme = stored === "light" || stored === "dark" ? stored : preferred;
-    root.classList.add("theme-" + theme);
-    root.dataset.theme = theme;
-  } catch {
-    root.classList.add("theme-light");
-    root.dataset.theme = "light";
-  }
-})();
-`;
 
 export const metadata: Metadata = {
-  title: "Piyush Raj — Backend Systems Engineer",
-  description:
-    "Piyush Raj builds real-time, event-driven and distributed systems. Projects, architecture and engineering decisions.",
-  metadataBase: new URL("https://piyushrajdev.github.io"),
-  alternates: {
-    canonical: "https://piyushrajdev.github.io/",
-  },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg",
-  },
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
   openGraph: {
     type: "website",
-    url: "https://piyushrajdev.github.io/",
-    title: "Piyush Raj — Backend Systems Engineer",
-    description:
-      "Piyush Raj builds real-time, event-driven and distributed systems. Projects, architecture and engineering decisions.",
+    url: "/",
     siteName: "Piyush Raj",
+    title: site.title,
+    description: site.description,
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        type: "image/png",
-        alt: "Piyush Raj — Backend Systems Engineer portfolio preview",
+        alt: "I kill voice calls to see if they survive. A voice waveform with a gap in it.",
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Piyush Raj — Backend Systems Engineer",
-    description:
-      "Piyush Raj builds real-time, event-driven and distributed systems. Projects, architecture and engineering decisions.",
-    images: ["/og.png"],
-  },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f1e7d6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1713" },
+  ],
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${instrumentSans.variable} ${jetBrainsMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={anek.variable} suppressHydrationWarning>
       <head>
-        <Script id="portfolio-theme-init" strategy="beforeInteractive">
-          {themeInit}
-        </Script>
+        <script dangerouslySetInnerHTML={{ __html: schemeScript }} />
       </head>
-      <body>
-        <MotionProvider>
-          <ScrollProgress />
-          <main id="content">{children}</main>
-        </MotionProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
