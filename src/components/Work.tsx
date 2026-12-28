@@ -1,3 +1,4 @@
+import Image from "next/image";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
@@ -8,6 +9,8 @@ const kannada = localFont({ src: "../fonts/anek-kannada.woff2", preload: false }
 type CaseProps = {
   id: string;
   name: string;
+  /** Replaces the name in the heading. Its alt text must be the name. */
+  logo?: ReactNode;
   what: string;
   links: { label: string; href: string }[];
   visual: ReactNode;
@@ -17,11 +20,11 @@ type CaseProps = {
   limit: string;
 };
 
-function Case({ id, name, what, links, visual, ...story }: CaseProps) {
+function Case({ id, name, logo, what, links, visual, ...story }: CaseProps) {
   return (
     <article className="case" id={id} aria-labelledby={`${id}-name`}>
       <header className="case__head">
-        <h3 id={`${id}-name`}>{name}</h3>
+        <h3 id={`${id}-name`}>{logo ?? name}</h3>
         <p>{what}</p>
         <p className="case__links">
           {links.map((link) => (
@@ -101,6 +104,17 @@ function CacheReads() {
   );
 }
 
+/** Two drawings from the logo kit, because the dark one is not just recoloured. */
+function SkillLighthouseLogo() {
+  const size = { alt: "SkillLighthouse", width: 805, height: 258, className: "logo" };
+  return (
+    <>
+      <Image {...size} src="/skilllighthouse/logo.svg" data-for="light" />
+      <Image {...size} src="/skilllighthouse/logo-on-dark.svg" data-for="dark" />
+    </>
+  );
+}
+
 const PILOT = 487;
 
 function Pilot() {
@@ -155,6 +169,7 @@ export function Work() {
       <Case
         id="skilllighthouse"
         name="SkillLighthouse"
+        logo={<SkillLighthouseLogo />}
         what="Scores how ready a student is for engineering jobs from their code. I co-founded it, in a team of two."
         links={[{ label: "Read the code", href: "https://github.com/PiyushRajDev/slh" }]}
         visual={<Pilot />}

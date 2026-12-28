@@ -367,6 +367,28 @@ a:hover {
 .case__links a {
   padding-block: 0.35rem;
 }
+/* Show the drawing made for the scheme in use, including a manual choice. */
+.logo {
+  display: block;
+  width: clamp(14rem, 22vw, 19rem);
+  height: auto;
+  margin-left: -0.25rem;
+}
+.logo[data-for="dark"],
+:root[data-scheme="dark"] .logo[data-for="light"] {
+  display: none;
+}
+:root[data-scheme="dark"] .logo[data-for="dark"] {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]) .logo[data-for="light"] {
+    display: none;
+  }
+  :root:not([data-scheme="light"]) .logo[data-for="dark"] {
+    display: block;
+  }
+}
 .case__visual figcaption {
   margin-top: 1rem;
   color: var(--ink-soft);
