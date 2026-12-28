@@ -88,7 +88,6 @@ export default function Home() {
 
       <footer className="footer">
         <p>
-          The yellow is borrowed from India’s STD/ISD/PCO phone booths.{" "}
           <a href={`${identity.github}/PiyushRajDev.github.io`}>Source of this site</a>
         </p>
         <SchemeToggle />

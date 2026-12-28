@@ -1,17 +1,17 @@
 /*
   One rule for colour: blue is the caller, --bot is the bot, and red only ever
-  means something failed. Yellow is the page's own colour.
+  means something failed. Everything else is beige and near-black.
   Registered as colours so the canvas can read the resolved values.
 */
 @property --caller {
   syntax: "<color>";
   inherits: true;
-  initial-value: #1c37b8;
+  initial-value: #1f3fc4;
 }
 @property --bot {
   syntax: "<color>";
   inherits: true;
-  initial-value: #14163a;
+  initial-value: #1d1813;
 }
 @property --fail {
   syntax: "<color>";
@@ -22,16 +22,15 @@
 :root {
   color-scheme: light dark;
 
-  --board: light-dark(#ffc916, #1a2787);
-  --on-board: light-dark(#14163a, #ffd84d);
-  --ground: light-dark(#fbfbfe, #0d1242);
-  --ink: light-dark(#14163a, #eef0ff);
-  --ink-soft: light-dark(#4b4f74, #b6bbe6);
-  --rule: light-dark(#d5d8ea, #313a86);
+  --board: light-dark(#f1e7d6, #1b1713);
+  --on-board: light-dark(#1d1813, #f4ecdf);
+  --ground: light-dark(#faf6ee, #231e19);
+  --ink: light-dark(#1d1813, #f4ecdf);
+  --ink-soft: light-dark(#5e544a, #bdb1a2);
 
-  --caller: light-dark(#1c37b8, #a9c0ff);
-  --bot: light-dark(#14163a, #ffd84d);
-  --fail: light-dark(#b80f26, #ff8a8a);
+  --caller: light-dark(#1f3fc4, #9db8ff);
+  --bot: light-dark(#1d1813, #f4ecdf);
+  --fail: light-dark(#b80f26, #ff8780);
   --on-fail: light-dark(#ffffff, #2a0008);
 
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
