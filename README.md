@@ -1,29 +1,51 @@
-# Piyush Raj — Portfolio
+# piyushrajdev.github.io
 
-https://piyushrajdev.github.io/
+My portfolio: https://piyushrajdev.github.io
 
-## Interactive system map
+The page opens with a voice call between a person and a bot. You can kill the bot's server while it is talking and hear what the caller hears.
 
-The hero's right column contains an interactive, 3D-style conceptual dependency map rendered with a lightweight 2D canvas projection. It presents 11 nodes across transport, project, state/storage, observability and environment categories, connected by 13 conceptual edges.
+## How the call works
 
-The project nodes are based on the portfolio's current work: Vāk, OASIX, SkillLighthouse and MetaSpace. Infrastructure nodes represent the real-time transport, storage and observability concepts used across those projects and engineering experiments. The local runtime boundary is deliberately isolated to show that it sits outside the conceptual service mesh.
+```
+server.worker.ts  ──20 ms frames──>  playout.ts  ──>  speaker and canvas
+   (killed)                              │
+standby worker   <──"from frame 412"─────┘
+```
 
-### Interaction and rendering
+- **The server is a web worker.** It streams audio in real time and stays 6 frames (120 ms) ahead of the speaker.
+- **Killing it is `worker.terminate()`.** The page isn't told. It notices because frames stop arriving.
+- **300 ms without a frame means dead.** A standby that already has the audio takes over.
+- **The server keeps no call state.** The page knows the next unplayed frame and hands it to whichever server is next. That is why a new server can continue mid-word.
+- **The silence is counted.** Every 20 ms slot with nothing to play adds to it. With a standby it is usually 140 to 200 ms, because the buffer hides the first 120 ms.
+- **A loss while the caller is talking costs nothing.** The bot had nothing to say, so the call moves on.
 
-- Drag the canvas to rotate the scene; select a node to inspect its purpose.
-- The node selector is keyboard accessible and provides the same inspection interaction without pointer input.
-- "Pause flow" stops the small animated packets; "Reset" restores the initial camera.
-- The moving packets are explicitly labelled simulated flow. The map is conceptual, not connected to live telemetry, and it does not invent latency or traffic measurements.
-- The map is drawn with the Canvas 2D API and a small perspective projection. It has no Three.js/WebGL dependency.
-- Rendering pauses when the map leaves the viewport or the browser tab is hidden. Device pixel ratio is capped at 1.6.
-- `prefers-reduced-motion` renders a still frame. The map remains selectable and rotatable.
-- Colors come from the existing page theme tokens plus subdued category colors, and update when the light/dark theme changes.
-- The canvas is hidden from assistive technology; native buttons and a select expose pause, reset and node inspection to keyboard users.
+`playout.ts` holds the rule for what the caller hears in each slot, and has the tests.
 
-## Pigeon-delivered hero portrait
+## Known limits
 
-The hero profile image starts in a reserved blank frame. On initial load, a small inline-SVG pigeon carrying a letter flies from the last pointer position observed by the page (using a viewport-center origin if no pointer movement has been recorded) to the portrait. The image is revealed when the bird arrives. Visitors with reduced-motion enabled see the portrait immediately, without the flight. The uploaded monochrome portrait is stored as `public/piyush-avatar.webp`.
+- There is no network between these servers, so there is no jitter, no packet loss and no split brain. A real failover takes longer.
+- 300 ms is only safe here because of that. On a real network it would declare healthy servers dead.
+- Both voices are pre-generated speech (Kokoro, Apache 2.0). No model is answering live.
+- Switching tabs ends the call, because browsers slow down timers in hidden tabs.
 
-## Browser icon and social preview
+## Run it
 
-The browser-tab icon is a vector SVG traced from the monochrome profile portrait at `src/app/icon.svg`. The social share card is generated locally at build time by `src/app/opengraph-image.tsx` using Next.js `ImageResponse`. It includes the local portrait, hero positioning, tagline and a system-map motif; it requires no external image host or new dependency.
+```bash
+npm ci
+npm run dev
+npm test
+npm run build   # static site in out/
+```
+
+Pushing to `main` lints, tests, builds and deploys to GitHub Pages.
+
+## Where things are
+
+| Path | What it is |
+| --- | --- |
+| `src/call` | The call: worker, playout, engine, drawing |
+| `src/components/Work.tsx` | Case studies |
+| `src/data/identity.ts` | Contact links |
+| `src/app/projects/[slug]` | Forwards old project links |
+| `public/Resume.pdf` | The résumé every link points to |
+| `tools` | Generates the animation on my GitHub profile |
