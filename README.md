@@ -45,6 +45,7 @@ Pushing to `main` lints, tests, builds and deploys to GitHub Pages.
 | --- | --- |
 | `src/call` | The call: worker, playout, engine, drawing |
 | `src/components/Work.tsx` | Case studies |
+| `src/demos` | A small working version of each project, using rules copied from its own repository. `solid.ts` is the 3D renderer |
 | `src/data/identity.ts` | Contact links |
 | `src/app/projects/[slug]` | Forwards old project links |
 | `public/Resume.pdf` | The résumé every link points to |

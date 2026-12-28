@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 const MOVED: Record<string, { name: string; to: string }> = {
   "skill-lighthouse": { name: "SkillLighthouse", to: "/#skilllighthouse" },
   trendy: { name: "StyleSense", to: "/#stylesense" },
-  metaspace: { name: "Metaspace", to: "/#also" },
+  metaspace: { name: "Metaspace", to: "/#metaspace" },
 };
 
 type Props = { params: Promise<{ slug: string }> };

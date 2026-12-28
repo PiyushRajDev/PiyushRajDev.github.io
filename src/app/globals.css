@@ -1,5 +1,5 @@
 /*
-  One rule for colour: blue is the caller, --bot is the bot, and red only ever
+  One rule for colour: blue is the person, --bot is the bot, and red only ever
   means something failed. Everything else is beige and near-black.
   Registered as colours so the canvas can read the resolved values.
 */
@@ -351,6 +351,12 @@ a:hover {
   padding-top: 1.5rem;
   border-top: 4px solid var(--ink);
 }
+/* The name stays in view while you read the longer column beside it. */
+.case__head {
+  position: sticky;
+  top: calc(var(--bar-height) + 1.5rem);
+  align-self: start;
+}
 .case__head h3 {
   font-size: clamp(2.25rem, 4vw, 3.5rem);
 }
@@ -388,57 +394,19 @@ a:hover {
     display: block;
   }
 }
-.case__visual figcaption {
+.case__figure figcaption {
   margin-top: 1rem;
   color: var(--ink-soft);
   font-size: 1rem;
 }
 .case__story {
   display: grid;
-  grid-column: 2;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 2.5rem;
   gap: 1.75rem clamp(1.5rem, 3vw, 3rem);
 }
 .case__story dt {
   font-weight: 800;
-}
-
-.languages {
-  display: grid;
-  gap: 1.1rem;
-}
-.languages span {
-  display: block;
-  font-size: clamp(1.75rem, 4.2vw, 3.4rem);
-  line-height: 1.4;
-  padding-top: 0.12em;
-}
-.languages small {
-  font-size: 1rem;
-}
-.languages__spoken {
-  color: var(--caller);
-}
-
-.reads {
-  display: grid;
-}
-.reads p {
-  display: flex;
-  justify-content: space-between;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-}
-.reads b {
-  font-weight: 800;
-}
-.reads i {
-  height: clamp(2.5rem, 5vw, 4rem);
-  margin: 0.35rem 0 1.25rem;
-  background: var(--ink);
-}
-.reads i:last-child {
-  min-width: 1px;
-  margin-bottom: 0;
 }
 
 .pilot {
@@ -456,24 +424,300 @@ a:hover {
   scale: 1.5;
 }
 
-.also {
+.case__built,
+.case__real {
+  color: var(--ink-soft);
+}
+.case__real {
+  max-width: 68ch;
+  margin-top: 0.9rem;
+  font-size: 1rem;
+}
+.case h4 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: inherit;
+  font-weight: 800;
+}
+.case__how {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 1.5rem clamp(2rem, 5vw, 5rem);
-  margin-top: clamp(4rem, 8vw, 7rem);
-  padding-top: 1.5rem;
-  border-top: 4px solid var(--ink);
+  max-width: 68ch;
+  gap: 0.6rem;
+  padding-left: 1.4rem;
 }
-.also h3 {
-  font-size: 2rem;
+.case__how li::marker {
+  font-weight: 800;
 }
-.also__list {
+.case__figure {
+  margin-top: 2.5rem;
+}
+
+/* Demos: small working versions of each project */
+.demo {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  gap: 1.5rem 2rem;
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  border-radius: 8px;
+  background: var(--board);
 }
-.also a {
+.demo canvas {
+  display: block;
+  width: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.demo canvas:active {
+  cursor: grabbing;
+}
+.demo ul,
+.demo ol {
+  padding: 0;
+  list-style: none;
+}
+.demo select,
+.demo input[type="search"] {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+}
+.demo__label {
   font-weight: 700;
+}
+.demo__status {
+  min-height: 3em;
+}
+.demo__status[data-failed] {
+  color: var(--fail);
+  font-weight: 700;
+}
+.check {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.room__line {
+  margin-block: 0.3rem 0.9rem;
+  color: var(--caller);
+  font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+  line-height: 1.5;
+}
+.room__listeners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.room__listeners li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem 1rem;
+  border-radius: 6px;
+  background: var(--ground);
+}
+.room__listeners label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+.room__listeners p {
+  min-height: 4.6em;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.room__listeners [data-heard] p {
+  color: var(--ink);
+  font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+  min-height: calc(4.6 * clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem));
+}
+
+.shop,
+.feed {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.shop__search {
+  display: grid;
+  gap: 0.4rem;
+}
+.shop__results {
+  display: grid;
+  gap: 0.4rem;
+  min-height: 17rem;
+  align-content: start;
+  margin-top: 0.75rem;
+}
+.shop__results li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+  border-radius: 6px;
+  background: var(--ground);
+}
+.shop__results li > button:first-child {
+  display: grid;
+  flex: 1;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.shop__results li > button:first-child:hover b {
+  text-decoration: underline;
+}
+.shop__results .button {
+  min-height: 2.5rem;
+  padding-inline: 0.9rem;
+}
+.shop__trending {
+  margin-top: 0.4rem;
+}
+.shop__trending li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.shop__label {
+  margin-top: 1.5rem;
+}
+.shop__time {
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.shop__time[data-slow] {
+  color: var(--fail);
+}
+
+.analyser {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.35fr) minmax(0, 0.95fr);
+  align-items: center;
+}
+.analyser fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.analyser legend {
+  padding: 0 0 0.25rem;
+}
+.analyser canvas {
+  height: 27rem;
+}
+.analyser__model p {
+  text-align: center;
+}
+.analyser__model b {
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.analyser__floors {
+  display: grid;
+  gap: 0.35rem;
+}
+.analyser__floors li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.office canvas {
+  height: clamp(17rem, 40vw, 27rem);
+}
+.office .demo__status {
+  min-height: 1.5em;
+}
+.office__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.office__pad {
+  display: flex;
+  gap: 0.35rem;
+}
+.office__pad button {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ground);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.office__pad button:active {
+  background: var(--ink);
+  color: var(--ground);
+}
+.office__delay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.feed {
+  min-height: 21rem;
+  align-items: center;
+}
+.feed__post {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 6px;
+  background: var(--ground);
+  min-height: 15rem;
+}
+.feed__post img {
+  width: 36%;
+  height: auto;
+  border-radius: 4px;
+}
+.feed__text {
+  margin-block: 0.4rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.feed__verdict {
+  min-height: 4.5em;
+  margin-block: 0.75rem;
+}
+.feed__buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+.feed__decision {
+  margin-block: 0.75rem 1.25rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.feed__shots {
+  display: grid;
+  gap: 0.7rem;
 }
 
 /* Contact */
@@ -550,13 +794,12 @@ a:hover {
 }
 
 @media (max-width: 860px) {
+  .case__head {
+    position: static;
+  }
   .case,
-  .also,
   .call__below {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .case__story {
-    grid-column: 1;
   }
   .call__below {
     min-height: 15rem;
@@ -564,7 +807,33 @@ a:hover {
   }
 }
 
+@media (max-width: 1080px) {
+  .analyser {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .analyser__model {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
 @media (max-width: 620px) {
+  .shop,
+  .feed,
+  .analyser,
+  .room__listeners {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room__listeners p,
+  .room__listeners [data-heard] p {
+    min-height: 3.2em;
+  }
+  .analyser canvas {
+    height: 19rem;
+  }
+  .shop__results {
+    min-height: 0;
+  }
   .bar__wide {
     display: none;
   }
